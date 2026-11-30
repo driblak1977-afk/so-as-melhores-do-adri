@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SÓ AS MELHORES DO ADRI - MÚSICA BLACK</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif}
+.top{background:#000;padding:16px;text-align:center;border-bottom:3px solid #FF7A00}
+.top h1{margin:0;color:#FFD700;font-size:22px} .top p{margin:4px 0 0;color:#ccc;font-size:13px}
+.player{position:sticky;top:0;background:#1a1a1a;padding:12px;border-bottom:2px solid #FF7A00;z-index:10}
+.player h2{margin:0 0 8px;font-size:18px;color:#FFD700} iframe{width:100%;height:80px;border:0;background:#000;border-radius:10px}
+.btns{display:flex;gap:8px;margin-top:10px} .btns button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer}
+.prev{background:#333;color:#fff} .play{background:#FF7A00;color:#fff} .next{background:#333;color:#fff}
+.list{padding:12px} .item{display:flex;justify-content:space-between;align-items:center;background:#222;padding:12px;margin-bottom:8px;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.item.active{border-color:#FFD700;background:#2a2200} .item b{font-size:15px} .item span{font-size:12px;color:#aaa}
+.item a{background:#fff;color:#000;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px}
+.wpp{display:block;margin:14px;background:#25D366;color:#fff;text-align:center;padding:16px;border-radius:12px;font-weight:900;text-decoration:none;font-size:16px}
+.aviso{background:#2a2200;padding:12px;margin:12px;border-radius:10px;font-size:13px;line-height:1.5;color:#FFD700}
+</style></head><body>
+<div class="top"><h1>SÓ AS MELHORES DO ADRI</h1><p>MÚSICA BLACK - 27 MÚSICAS - PLAYER DO DRIVE</p></div>
+<div class="player"><h2 id="agora">▶ Black 01</h2>
+<iframe id="drivePlayer" src="https://drive.google.com/file/d/13InmLbZu2uIvCB6IBmkrVso4xyhMFdn-/preview" allow="autoplay"></iframe>
+<div class="btns"><button class="prev" onclick="trocar(-1)">⏮ ANTERIOR</button><button class="play" onclick="tocarAtual()">▶ TOCAR NO DRIVE</button><button class="next" onclick="trocar(1)">PRÓXIMA ⏭</button></div>
+<p style="font-size:12px;color:#aaa;margin:8px 0 0">Se não sair som, aperte o play DENTRO do player preto acima. É o mesmo player do Drive que já toca no seu celular.</p></div>
+<div class="aviso">⚠️ IMPORTANTE: Esse arquivo só roda fora da prévia. Suba ele no GitHub Pages ou Netlify. Na prévia do Meta AI o Drive é bloqueado, por isso fica 0:00.</div>
+<div class="list" id="lista"></div>
+<a class="wpp" href="https://wa.me/5519998932588?text=Quero%20o%20pack%20MUSICA%20BLACK">GARANTIR MEU PACK - WHATSAPP</a>
+<script>
+const tracks=[{n:1, id:"13InmLbZu2uIvCB6IBmkrVso4xyhMFdn-"},
+{n:2, id:"15HC-hDu1JfEDL0z2zGWkHbmI3nyNdcCU"},
+{n:3, id:"17M8aTP49LX8ItaVOyejp9K884PS1-q1C"},
+{n:4, id:"17SmAi1swcy9-tWRkdJfU_ueAGPdauoyG"},
+{n:5, id:"1At-jKWwux1PwtTqSPGgWaO4lxSWtmmPG"},
+{n:6, id:"1E3_DgWIr195-29W8wbG2_KNstzubs6jw"},
+{n:7, id:"1Ftng9BL6Jfh8zuPoqbHtpiVcd6gFEXxF"},
+{n:8, id:"1KGcho2uagaRNhrpZqd0LsmYdUXef84M0"},
+{n:9, id:"1KRZLF4vfp68h6ZP95rO9m5SRlefHQTMK"},
+{n:10, id:"1PQlxREdqomxy_Sc_Erny6VvLVB2IHSW5"},
+{n:11, id:"1Rp4YGczCIuMszOA6n9CVtrH_z5Cuwhu8"},
+{n:12, id:"1SuU7zKxttWZGVMgK5kzSe2CK0H2AYcCq"},
+{n:13, id:"1TbMIwLLkNDWMJdHO9ZJ9wOwu80nELWnj"},
+{n:14, id:"1XNb09-bvUpM1Pqkuzg2WBGQd3nAjl9Gt"},
+{n:15, id:"1_oi9psFDo0A6WyC6Q_C-vGBXsRJFKhb9"},
+{n:16, id:"1bPQkhy1jvtnaLtj9EaZ-ocigNban6S_I"},
+{n:17, id:"1cHF23roWKCSqowqONl2BuSO-eSAEqNdE"},
+{n:18, id:"1mLpgc3E-CjPl2Xz0PBPCzeQAHubf-ayK"},
+{n:19, id:"1nUo-PrQnCPDYmDkbq7M3KqEO6ijaLSO4"},
+{n:20, id:"1ov7fmgu59b_XkIEbeIPz5XnSz-ETV8xv"},
+{n:21, id:"1r6b_u5wwZ4SdigTGPjhqMFSjkujUn_Tr"},
+{n:22, id:"1ryapmZANqB57Wt3_fAv56IvMP98PJ-Qd"},
+{n:23, id:"1tFP9LEHN4tOK2AKjA05IZvj4a-MJ3mX-"},
+{n:24, id:"1tJaRmqSGP9FspxCURhLMlGyAH_St8uFU"},
+{n:25, id:"1udpkccYqDdKqa5L_lN5Qh_rMnilffoGP"},
+{n:26, id:"1vGELifHuY7-UOEvlst3bnbp7R9iGd01y"},
+{n:27, id:"1zqMrsYLqSbDr8KtRmOyParsJzbDgiJVQ"}];
+let atual=0;
+function render(){document.getElementById('lista').innerHTML=tracks.map((t,i)=>`<div class="item ${i===atual?'active':''}" onclick="escolher(${i})"><div><b>Black ${String(t.n).padStart(2,'0')}</b><br><span>Música Black - toque para ouvir</span></div><a href="https://drive.google.com/file/d/${t.id}/view" target="_blank" onclick="event.stopPropagation()">ABRIR NO DRIVE</a></div>`).join('');}
+function escolher(i){atual=i;document.getElementById('agora').textContent='▶ Black '+String(tracks[i].n).padStart(2,'0');document.getElementById('drivePlayer').src='https://drive.google.com/file/d/'+tracks[i].id+'/preview';render();window.scrollTo({top:0,behavior:'smooth'});}
+function trocar(d){atual=(atual+d+tracks.length)%tracks.length;escolher(atual);}
+function tocarAtual(){document.getElementById('drivePlayer').src='https://drive.google.com/file/d/'+tracks[atual].id+'/preview';}
+render();
+</script></body></html>
